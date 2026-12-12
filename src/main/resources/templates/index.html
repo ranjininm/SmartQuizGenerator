@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Home')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+
+<header class="container hero">
+  <div>
+    <span class="pill">Free · Rule-based · No AI APIs</span>
+    <h1>Turn your class notes into <span class="grad">practice quizzes</span></h1>
+    <p>Upload your notes, choose a topic, difficulty and question style, and get an instant quiz with answers and explanations drawn from your own material.</p>
+    <p class="small muted">Supported formats: <b>PDF</b> and <b>TXT</b> · up to 10 MB</p>
+  </div>
+
+  <form class="card" id="uploadForm" th:action="@{/upload}" method="post" enctype="multipart/form-data">
+    <div class="alert" th:if="${error}" th:text="${error}"></div>
+    <div class="alert" id="clientError" hidden></div>
+    <label class="dropzone" id="dropzone" for="fileInput">
+      <span class="ico">📄</span>
+      <b>Drag &amp; drop your notes here</b>
+      <span class="muted small">or <u>browse files</u> · PDF or TXT</span>
+    </label>
+    <input type="file" id="fileInput" name="file" accept=".pdf,.txt" hidden>
+    <div class="fileinfo" id="fileInfo" hidden>
+      <div><b id="fileName"></b><span class="muted small" id="fileSize"></span></div>
+      <div class="btns">
+        <label class="btn ghost sm" for="fileInput">Replace</label>
+        <button type="button" class="btn ghost sm" id="removeFile">Remove</button>
+      </div>
+    </div>
+    <button class="btn primary lg" id="startBtn" disabled>Get Started →</button>
+  </form>
+</header>
+
+<section class="container" id="how">
+  <h2 class="center">How it works</h2>
+  <div class="steps">
+    <div class="card"><div class="step-n">1</div><h3>Upload</h3><p class="muted small">Drop in your PDF or TXT class notes.</p></div>
+    <div class="card"><div class="step-n">2</div><h3>Configure</h3><p class="muted small">Pick topic, length, difficulty and question type.</p></div>
+    <div class="card"><div class="step-n">3</div><h3>Attempt</h3><p class="muted small">Answer one question at a time with a handy navigator.</p></div>
+    <div class="card"><div class="step-n">4</div><h3>Review</h3><p class="muted small">See your score, correct answers and notes context.</p></div>
+  </div>
+</section>
+<footer>Smart Quiz Generator · Java micro-project</footer>
+<script th:src="@{/js/script.js}"></script>
+</body>
+</html>

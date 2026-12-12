@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Quiz')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container quiz-layout">
+  <section>
+    <div class="alert info" th:if="${notice}" th:text="${notice}"></div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="qmeta"><span id="qCounter"></span><span id="answeredCount"></span></div>
+    <div class="card">
+      <span class="qtype" id="qType"></span>
+      <div class="qtext" id="qText"></div>
+      <div id="answerArea"></div>
+      <div class="nav-btns">
+        <button class="btn ghost" id="prevBtn" type="button">← Previous</button>
+        <button class="btn primary" id="nextBtn" type="button">Next →</button>
+      </div>
+    </div>
+  </section>
+  <aside class="panel card">
+    <h3>Questions</h3>
+    <div class="grid" id="navGrid"></div>
+    <div class="legend">🟩 answered · ⬜ unanswered</div>
+    <button class="btn primary lg" id="submitBtn" type="button">Submit Quiz</button>
+  </aside>
+</main>
+
+<dialog id="confirmDlg">
+  <h3>Submit your quiz?</h3>
+  <p class="muted" id="confirmText"></p>
+  <div class="row"><button class="btn ghost" id="cancelSubmit" type="button">Keep working</button><button class="btn primary" id="confirmSubmit" type="button">Yes, submit</button></div>
+</dialog>
+<form id="submitForm" th:action="@{/submit}" method="post" hidden></form>
+
+<script th:inline="javascript">const QUIZ = /*[[${questions}]]*/ [];</script>
+<script th:src="@{/js/script.js}"></script>
+</body>
+</html>

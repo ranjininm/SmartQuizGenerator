@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Configure')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container narrow">
+  <div class="page-head"><h1>Customize your quiz</h1><p class="muted">Choose what you want to practise.</p></div>
+  <div class="alert" th:if="${error}" th:text="${error}"></div>
+
+  <div class="fileinfo card">
+    <div>📄 <b th:text="${fileName}"></b><span class="muted small" th:text="${fileSize}"></span></div>
+    <a class="btn ghost sm" th:href="@{/}">Replace file</a>
+  </div>
+
+  <form th:action="@{/generate}" method="post" id="configForm">
+    <section class="card">
+      <h3>1 · Topic <span class="tag">optional</span></h3>
+      <select name="topic">
+        <option value="">Entire document</option>
+        <option th:each="t : ${topics}" th:value="${t}" th:text="${t}"></option>
+      </select>
+      <p class="muted small" th:if="${#lists.isEmpty(topics)}">No separate topics were detected, so questions will use the whole document.</p>
+    </section>
+
+    <section class="card">
+      <h3>2 · Number of questions</h3>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="countChoice" value="5"><span>5</span></label>
+        <label class="choice"><input type="radio" name="countChoice" value="10" checked><span>10</span></label>
+        <label class="choice"><input type="radio" name="countChoice" value="15"><span>15</span></label>
+        <label class="choice"><input type="radio" name="countChoice" value="20"><span>20</span></label>
+        <label class="choice"><input type="radio" name="countChoice" value="custom"><span>Custom</span></label>
+      </div>
+      <input type="number" id="customCount" min="1" max="50" placeholder="1 – 50" hidden>
+      <input type="hidden" name="numQuestions" id="numQuestions" value="10">
+    </section>
+
+    <section class="card">
+      <h3>3 · Difficulty</h3>
+      <div class="choices cards">
+        <label class="choice"><input type="radio" name="difficulty" value="EASY"><span>Easy<small>Short sentences, core terms</small></span></label>
+        <label class="choice"><input type="radio" name="difficulty" value="MEDIUM" checked><span>Medium<small>A balanced mix</small></span></label>
+        <label class="choice"><input type="radio" name="difficulty" value="HARD"><span>Hard<small>Long sentences, rarer terms</small></span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>4 · Question type</h3>
+      <div class="choices cards">
+        <label class="choice"><input type="radio" name="questionType" value="MCQ"><span>Multiple choice<small>Pick 1 of 4</small></span></label>
+        <label class="choice"><input type="radio" name="questionType" value="FILL"><span>Fill in the blanks<small>Type the missing word</small></span></label>
+        <label class="choice"><input type="radio" name="questionType" value="SHORT"><span>Short answer<small>Explain in your words</small></span></label>
+        <label class="choice"><input type="radio" name="questionType" value="MIXED" checked><span>Mixed<small>A bit of everything</small></span></label>
+      </div>
+    </section>
+    <button class="btn primary lg" id="genBtn">Generate Quiz ✨</button>
+  </form>
+</main>
+<script th:src="@{/js/script.js}"></script>
+</body>
+</html>

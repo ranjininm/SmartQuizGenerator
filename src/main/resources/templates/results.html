@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Results')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container narrow">
+  <div class="page-head"><h1>Your results</h1></div>
+  <div class="card score">
+    <div class="ring" th:style="'--pct:' + ${result.percentage}">
+      <div><span><span th:text="${#numbers.formatDecimal(result.percentage,1,0)}"></span>%<small>score</small></span></div>
+    </div>
+    <div>
+      <h2><span th:text="${result.correct}"></span> / <span th:text="${result.total}"></span> correct</h2>
+      <p class="muted" th:text="${result.summary}"></p>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b th:text="${result.total}"></b><span class="muted small">Total</span></div>
+    <div class="stat ok"><b th:text="${result.correct}"></b><span class="muted small">Correct</span></div>
+    <div class="stat bad"><b th:text="${result.incorrect}"></b><span class="muted small">Incorrect</span></div>
+    <div class="stat warn"><b th:text="${result.unanswered}"></b><span class="muted small">Unanswered</span></div>
+  </div>
+
+  <h2>Question review</h2>
+  <div class="card review" th:each="item : ${result.items}" th:classappend="${item.status()}">
+    <div class="rhead">
+      <b th:text="'Question ' + ${item.number()}"></b>
+      <span class="badge" th:classappend="${item.status()}"
+            th:text="${item.status() == 'CORRECT'} ? 'Correct' : (${item.status() == 'INCORRECT'} ? 'Incorrect' : 'Unanswered')"></span>
+    </div>
+    <p class="qtext" style="font-size:1.05rem" th:text="${item.question().getText()}"></p>
+    <dl>
+      <dt>Your answer</dt><dd th:text="${item.userAnswer().isEmpty()} ? '—' : ${item.userAnswer()}"></dd>
+      <dt>Correct answer</dt><dd th:text="${item.question().getCorrectAnswer()}"></dd>
+      <dt>From your notes</dt><dd class="muted" th:text="${item.question().getExplanation()}"></dd>
+    </dl>
+  </div>
+
+  <div class="actions">
+    <form th:action="@{/retake}" method="post"><button class="btn primary">↻ Retake this quiz</button></form>
+    <a class="btn ghost" th:href="@{/configure}">New quiz from same notes</a>
+    <a class="btn ghost" th:href="@{/}">Upload different notes</a>
+  </div>
+</main>
+</body>
+</html>
